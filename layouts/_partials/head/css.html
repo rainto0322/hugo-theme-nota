@@ -1,0 +1,13 @@
+{{- $cssFiles := slice "css/style.css" -}}
+
+{{- range $cssFiles -}}
+
+{{- with resources.Get . }}
+{{- if hugo.IsDevelopment }}
+<link rel="stylesheet" href="{{ (. | minify).RelPermalink }}">
+{{- else }}
+<link rel="stylesheet" href="{{ (. | minify).RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
+{{- end }}
+{{- end }}
+
+{{- end -}}

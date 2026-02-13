@@ -1,0 +1,19 @@
+<h2 style="margin-bottom: 0;">Recent Posts</h2>
+
+<p>
+<ul class="recent">
+    {{ $latestPosts := .Site.RegularPages | first 5 }}
+    {{ range $latestPosts }}
+    {{ $datetime := .Date.Format "2006-01-02" }}
+    <li>
+        <time datetime="{{ $datetime }}">{{ $datetime }}</time>
+        {{if .Params.categories }}
+        <span>{{ .Params.categories }}</span>
+        {{ else }}
+        <span>未分类</span>
+        {{ end }}
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    </li>
+    {{ end }}
+</ul>
+</p>

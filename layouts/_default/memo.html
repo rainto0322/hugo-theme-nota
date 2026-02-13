@@ -1,0 +1,17 @@
+{{ define "main" }}
+
+<details>
+    <summary>{{ .Params.description}}</summary>
+    <div>
+        {{ .Content }}
+    </div>
+</details>
+
+<div id="memo">
+    <div id="m-cont"></div>
+    <div id="m-more"></div>
+</div>
+
+{{ partial "scripts/import" "js/memo.js" }}
+
+{{ end }}

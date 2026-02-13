@@ -1,0 +1,8 @@
+{{ $toc := trim .TableOfContents "\n\t " }}
+
+{{ if and .IsPage (ne $toc "") (ne $toc "<nav id=\"TableOfContents\"></nav>") }}
+<details class="toc">
+    <summary> 📖 Table of content .</summary>
+    {{ .TableOfContents }}
+</details>
+{{ end }}

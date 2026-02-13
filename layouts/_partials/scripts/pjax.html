@@ -1,0 +1,18 @@
+<script>
+    new Pjax({
+        contain: "#container",
+        before: () => {
+            console.time("Pjax used:")
+            triggerEvent("progress:start")
+            const image_view = document.body.querySelector('.view-image')
+            if (image_view) {
+                document.body.removeChild(image_view)
+            }
+        },
+        after: () => {
+            triggerEvent("progress:end")
+            console.timeEnd("Pjax used:")
+        }
+    })
+
+</script>

@@ -1,0 +1,9 @@
+<nav>
+    {{ range $taxonomy, $terms := site.Taxonomies }}
+    {{ if eq $taxonomy "categories" }}
+    {{ range $terms.ByCount }}
+    <a length="{{ len .Pages }}" href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a>
+    {{ end }}
+    {{ end }}
+    {{ end }}
+</nav>

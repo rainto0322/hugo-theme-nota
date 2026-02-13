@@ -1,0 +1,18 @@
+<div class="more">
+    <div class="prev">
+        {{ if .PrevInSection }}
+        <a href="{{ .PrevInSection.RelPermalink }}">
+            <div class="title">« Prev</div>
+            <span>{{ .PrevInSection.Title }}</span>
+        </a>
+        {{ end }}
+    </div>
+    <div class="next">
+        {{ if .NextInSection }}
+        <a href="{{ .NextInSection.RelPermalink }}">
+            <div class="title">Next »</div>
+            <span>{{ .NextInSection.Title }}</span>
+        </a>
+        {{ end }}
+    </div>
+</div>

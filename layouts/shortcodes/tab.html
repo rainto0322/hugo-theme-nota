@@ -1,0 +1,13 @@
+{{/* shortcodes/tab.html
+@Author: Rainto0322
+@example: see shortcodes/tabs.html
+*/}}
+{{ $tabName := .Get "name" }}
+{{ $tabColor := .Get "color" }}
+{{ $ordinal := .Ordinal}}
+{{ .Parent.Scratch.Add "name" (slice $tabName) }}
+{{ .Parent.Scratch.Add "color" (slice $tabColor) }}
+
+<div class="tab-pane item-{{$ordinal}} fade_in" role="tabpanel">
+    {{ $.Inner | safeHTML }}
+</div>

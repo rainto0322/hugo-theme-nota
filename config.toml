@@ -1,0 +1,39 @@
+title = "rain"
+
+[languages]
+en = { languageCode = "zh-Cn" }
+
+[menu]
+main = [
+    { name = "home", pageRef = "/", weight = 10 },
+    { name = "posts", pageRef = "/posts", weight = 20 },
+    { name = "memo", pageRef = "/memo", weight = 30 },
+    { name = "search", pageRef = "/search", weight = 50 },
+    { name = "about", pageRef = "/about", weight = 60 },
+]
+
+[params]
+author = "rainto"
+domain = "rainto.top"
+description = "Sarà perché ti amo."
+image = "/favicon.png"
+pagesize = 6
+pjax = true
+apiURL = "https://api.rainto.top"
+
+follow = [
+    { name = "RSS", href = "/index.xml", rel = "haha" },
+    { name = "BILI", href = "https://space.bilibili.com/650313886" },
+    { name = "EASE", href = "https://music.163.com/#/artist?id=49898034" },
+    { name = "GIT", href = "https://github.com/rainto0322" },
+    { name = "EMAIL", href = "mailto:rainto0322@foxmail.com?subject=Hello" },
+]
+
+[outputs]
+home = ["HTML", "RSS", "JSON"]
+
+[markup]
+# https://gohugo.io/configuration/markup/#highlight
+highlight = { style = "rose-pine", lineNos = true }
+goldmark = { renderer.unsafe = true }
+tableOfContents = { startLevel = 1, endLevel = 2, ordered = true }

@@ -1,0 +1,13 @@
+{{/* partials/scripts/import.html
+@Author: Rainto0322
+@example: {{ partial "scripts/import" "js/main.js" }}
+*/}}
+
+{{- with resources.Get . -}}
+{{- if hugo.IsDevelopment -}}
+<script src="{{ .RelPermalink }}"></script>
+{{- else -}}
+{{- $minified := . | minify -}}
+<script src="{{ $minified.RelPermalink }}" integrity="{{ $minified.Data.Integrity }}" crossorigin="anonymous"></script>
+{{- end -}}
+{{- end -}}

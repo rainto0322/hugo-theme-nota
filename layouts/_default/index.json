@@ -1,0 +1,11 @@
+{{- $.Scratch.Add "index" slice -}}
+{{- $pages := where .Site.RegularPages "Params.hidden" "!=" true -}}
+{{- range $pages -}}
+    {{- $content := lower .Content | plainify -}}
+    {{- $.Scratch.Add "index" (dict 
+        "title" .Title 
+        "content" $content 
+        "link" .Permalink
+    ) -}}
+{{- end -}}
+{{- $.Scratch.Get "index" | jsonify -}}

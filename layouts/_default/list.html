@@ -1,0 +1,35 @@
+{{ define "main" }}
+
+<h2 class="title">
+	{{ if eq .Type "categories" }}
+	分类：{{ .Title }} <span class="count">{{ .Pages.Len }}</span>
+	{{ else if eq .Type "tags"}}
+	标签：{{ .Title }}
+	{{ else }}
+	归档{{ end }}
+</h2>
+
+{{ partial "categories.html" . }}
+
+{{ $paginator := .Paginate (.Pages) (.Site.Params.pagesize | default 6) }}
+<ul class="posts">
+	{{ range $paginator.Pages }}
+	<li>
+		<span><time datetime={{.Date}}>{{.Date | time.Format "2006-01-02"}}</time></span>
+		<div>
+			{{ if .Params.draft }}
+			<del>{{ .LinkTitle }}</del>
+			{{ else }}
+			<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+			{{ end }}
+		</div>
+	</li>
+	{{ end }}
+</ul>
+
+<div class="pagnv">
+	<span>第&nbsp;{{ $paginator.PageNumber }}&nbsp;/&nbsp;{{ $paginator.TotalPages }}&nbsp;頁</span>&nbsp;
+	{{ if $paginator.HasPrev }}<a href="{{ $paginator.Prev.URL }}" class="prev">上一頁</a>{{ end }}&nbsp;
+	{{ if $paginator.HasNext }}<a href="{{ $paginator.Next.URL }}" class="next">下一頁</a>{{ end }}
+</div>
+{{ end }}

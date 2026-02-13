@@ -1,0 +1,11 @@
+{{ define "main" }}
+
+<article>
+{{ .Content }}
+</article>
+
+{{ partial "follow.html" . }}
+
+{{ partial "recent.html" . }}
+
+{{ end }}

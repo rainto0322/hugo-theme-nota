@@ -1,0 +1,55 @@
+<!-- ———————— title  —————————— -->
+{{- $title := "" }}
+{{- if .IsHome }}
+{{- $title = site.Title }}
+{{- else }}
+{{- $title = printf "%s - %s" .Title site.Title }}
+{{- end }}
+
+<!-- ———————— description  —————————— -->
+{{- $description := "" -}}
+{{ $date := .Date | time.Format ":date_long" }}
+{{- if .Params.description -}}
+{{- $description = .Params.description -}}
+{{- else if .IsPage -}}
+{{- $description = (slicestr .Plain 0 50) -}}
+{{- else if .Site.Params.description -}}
+{{- $description = .Site.Params.description -}}
+{{- end -}}
+
+<!-- ———————— image —————————— -->
+{{- $image := "" -}}
+{{- if .Params.img -}}
+{{- $image = .Params.img -}}
+{{- else if .Site.Params.image -}}
+{{- $image = .Site.Params.image -}}
+{{- end -}}
+
+<meta chart="utf-8">
+<title>{{ $title }}</title>
+<link rel="icon" href={{ "/favicon.png" | relURL }} type="image/png">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no" />
+<meta name="description" content="{{ $description }}">
+<meta itemprop="description" content="{{ $description }}" />
+<meta property="og:description" content="{{ $description }}" />
+<meta name="twitter:description" content="{{ $description }}" />
+
+{{- if $image -}}
+<meta itemprop="image" content="{{ $image | absURL }}" />
+<meta property="og:image" content="{{ $image | absURL }}" />
+<meta name="twitter:image" content="{{ $image | absURL }}" />
+<meta name="twitter:image:src" content="{{ $image | absURL }}" />
+{{- end -}}
+
+{{ if eq .Section "posts" }}
+{{ $ISO_date := dateFormat "2006-01-02T15:04:05Z0700" .Date | safeHTML }}
+<meta property="og:type" content="article" />
+<meta property="og:article:published_time" content={{ $ISO_date | safeHTML }} />
+<meta property="article:published_time" content={{ $ISO_date | safeHTML }} />
+<meta property="og:url" content="{{ .Permalink }}" />
+
+{{ with.Params.tags }}
+<meta name="news_keywords" content="{{ . }}" />
+<meta property="article:section" content="{{ index . }}" />
+{{ end }}
+{{ end }}

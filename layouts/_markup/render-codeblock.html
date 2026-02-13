@@ -1,0 +1,22 @@
+{{ $result := transform.HighlightCodeBlock . }}
+<div id="hl-{{.Ordinal}}" class="hl">
+	<div class="hl-control">
+		<div class="wrap" onclick="code_wrap(this)"></div>
+		<div class="copy" onclick="code_copy(this)"></div>
+	</div>
+	{{ if or .Type .Attributes.file }}
+	<div class="hl-meta">
+		<span class="type">{{ .Type }}</span>
+		<span class="file">{{ .Attributes.file }}</span>
+	</div>
+	{{ end }}
+	<div class="hl-wrap">
+		<pre>
+			<code class="code">
+				{{- $result.Inner -}}
+			</code>
+		</pre>
+	</div>
+</div>
+
+{{ .Page.Store.Set "hasCode" true }}

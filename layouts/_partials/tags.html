@@ -1,0 +1,14 @@
+{{ if .Params.tags }}
+<ul class="tags">
+    {{ range .Params.tags }}
+    {{ $tag := . | urlize }}
+    {{ $tagPage := printf "/tags/%s/" $tag | relURL }}
+    <li>
+        <span class="anchor">#</span>
+        <a href="{{ $tagPage }}" rel="{{.}}">
+            {{ . }}
+        </a>
+    </li>
+    {{ end }}
+</ul>
+{{end}}

@@ -1,0 +1,49 @@
+{{/* shortcodes/rose-pine.html
+@Author: Rainto0322
+@example: {{<rose-pine>}} */}}
+
+    <div id="rose-pine-palette">
+        <div style="background: #1E1F24; color: white;">#1E1F24</div>
+        <div style="background: #524f67;">#524f67</div>
+        <div style="background: #eb6f92;">#eb6f92</div>
+        <div style="background: #f6c177;">#f6c177</div>
+        <div style="background: #ebbcba;">#ebbcba</div>
+        <div style="background: #31748f;">#31748f</div>
+        <div style="background: #9ccfd8;">#9ccfd8</div>
+        <div style="background: #c4a7e7;">#c4a7e7</div>
+    </div>
+
+    <style>
+        #rose-pine-palette {
+            width: 100%;
+            margin-block: 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            overflow: hidden;
+
+            &>div {
+                color: white;
+                padding: 5px;
+                cursor: copy;
+            }
+        }
+    </style>
+
+    <script>
+        var rose_buttons = document.getElementById("rose-pine-palette").children
+        for (const button of rose_buttons) {
+            button.addEventListener("click", function (event) {
+                const e = event.target
+                const color = e.innerText
+                if (color === "copied !") return;
+                const selection = window.getSelection();
+                selection.selectAllChildren(e);
+                document.execCommand("copy");
+                selection.removeAllRanges();
+                e.innerText = "copied !"
+                setTimeout(() => {
+                    e.innerText = color
+                }, 1000);
+            })
+        }
+    </script>

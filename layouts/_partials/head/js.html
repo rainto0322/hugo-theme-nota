@@ -1,0 +1,9 @@
+{{- $jsFiles := slice "js/main.js" "js/view-image.js" -}}
+
+{{- range $jsFiles -}}
+
+{{ partial "scripts/import" . }}
+
+{{- end -}}
+
+{{ partial "scripts/import" "js/pjax.js" }}

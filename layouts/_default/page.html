@@ -1,0 +1,22 @@
+{{ define "main" }}
+
+<article>
+    <h1>{{ .Title }}</h1>
+
+    {{ partial "info.html" . }}
+
+    {{ partial "toc.html" . }}
+
+    <div class="content">
+        {{ .Content }}
+    </div>
+
+    {{ partial "tags.html" . }}
+
+    {{ partial "more.html" . }}
+
+    {{ partial "scripts/code.html" . }}
+    {{ partial "scripts/view-image.html" . }}
+</article>
+
+{{ end }}

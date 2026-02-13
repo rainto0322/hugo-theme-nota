@@ -1,0 +1,12 @@
+{{ if .Site.Params.follow }}
+<div class="follow">
+    <h2>Follow me</h2>
+    <ul class="split">
+        {{ range .Site.Params.follow }}
+        <li>
+            <a href="{{ .href }}" target="_blank">{{ .name}}</a>
+        </li>
+        {{ end }}
+    </ul>
+</div>
+{{ end }}

@@ -1,0 +1,48 @@
+{{/* shortcodes/tabs.html
+@Author: Rainto0322
+
+@example:
+
+{{<tabs>}}
+{{%tab name="Tab 1"%}}This is tab1 content.{{%/tab%}}
+{{%tab name="*Tab 2*"%}}This is tab2 content.{{%/tab%}}
+{{%tab name="Tab 3" color="red"%}}This is tab3 content.{{%/tab%}}
+{{</tabs>}}
+
+*/}}
+    {{ $ordinal := .Ordinal}}
+    {{ $tabName := .Scratch.Get "name" }}
+    {{ $tabColor := .Scratch.Get "color" }}
+    {{ $total := len $tabName }}
+    {{ $current := sub ( .Get "current" | default 0 | int ) 1 }}
+
+    <!-- boundary check -->
+    {{ if lt $current 0}}
+    {{ $current = int 0}}
+    {{ else if gt $current $total }}
+    {{ $current = $total}}
+    {{ end }}
+
+    <div class="tabs-container">
+        {{ range $i, $sequence := (seq $total) }}
+        {{ $id := printf "tab-%d-%d" $ordinal $i }}
+        <input type="radio" id="{{ $id }}" name="tab-{{$ordinal}}" class="tab-radio" {{ if eq $i (int $current) }}
+            checked {{end}}>
+        <label for="{{ $id }}" class="tab-label" role="tab" {{ if index $tabColor $i }} style="color:{{index $tabColor $i | safeCSS }}" {{ end }} >
+            {{ (replaceRE "(\\s)" " " (index $tabName $i)) | markdownify }}
+        </label>
+        {{ end }}
+
+        {{ .Inner }}
+    </div>
+
+    <style>
+        .tabs-container {
+            {{ range $i, $sequence := (seq $total) }}
+            {{ $id := printf "tab-%d-%d" $ordinal $i }}
+            & #{{$id}}:checked ~ .item-{{$i}}{
+                display: block;
+            }
+            {{end}}
+        }
+    </style>
